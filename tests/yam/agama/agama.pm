@@ -33,7 +33,7 @@ sub run {
     my $reboot_page = $testapi::distri->get_reboot();
     my $spec = "spec.txt";
     my $tap = "tap.txt";
-    my $node_cmd = "node" .
+    my $node_cmd = "DEBUG_AGAMA=1 node" .
       " --enable-source-maps" .
       " --test-reporter=spec" .
       " --test-reporter=tap" .
@@ -57,6 +57,14 @@ sub run {
     } else {
         record_info("File error", "Missing or empty files $tap, $spec", result => 'fail');
     }
+=pod
+      record_info(
+        'agama-web-server log',
+        script_output('journalctl -u agama-web-server --no-pager -n 100', proceed_on_failure => 1)
+      );
+     end comment
+      = cut
+=cut
     my $content = script_output("cat /tmp/$spec /tmp/$tap", proceed_on_failure => 1);
     diag($content);
     croak("command \n'$node_cmd'\n failed") unless ($ret && $has_tap && $has_spec);

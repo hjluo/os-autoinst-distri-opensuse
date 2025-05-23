@@ -8,7 +8,7 @@
 
 use Mojo::Base 'consoletest';
 use testapi;
-use Test::Assert ':assert';
+use Test::Assert 'assert_equals';
 
 sub run {
     select_console 'root-console';
