@@ -13,6 +13,7 @@ use utils qw(zypper_call reconnect_mgmt_console upload_folders);
 use Utils::Backends qw(is_ipmi);
 use Utils::Architectures 'is_s390x';
 use Utils::Backends 'is_pvm';
+use version_utils 'is_sle';
 use registration;
 
 sub run {
@@ -40,7 +41,7 @@ sub run {
     record_info("installing DMS", script_output("zypper --gpg-auto-import-keys -n in $migration_tool"));
 
     # workaround for bsc#1256825
-    if (is_s390x) {
+    if (is_s390x && is_sle('<16.1')) {
         record_soft_failure("bsc#1256825 - Migration failed for s390x from SLES15sp7 to SLES16.0 with System not registered");
         record_info("installing suse-migration-scripts", script_output("zypper --gpg-auto-import-keys -n in suse-migration-scripts"));
     }
